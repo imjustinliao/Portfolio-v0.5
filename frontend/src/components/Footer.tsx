@@ -3,11 +3,11 @@ import GlowingBorder from './GlowingBorder'
 
 // Placeholder tracks - user will upload files to /audio/
 const tracks = [
-  '/audio/Kleos.mp3',
-  '/audio/neoclassic.mp3',
-  '/audio/dance.mp3',
-  '/audio/hear.mp3',
-  '/audio/love.mp3',
+  `${import.meta.env.BASE_URL}audio/Kleos.mp3`,
+  `${import.meta.env.BASE_URL}audio/neoclassic.mp3`,
+  `${import.meta.env.BASE_URL}audio/dance.mp3`,
+  `${import.meta.env.BASE_URL}audio/hear.mp3`,
+  `${import.meta.env.BASE_URL}audio/love.mp3`,
 ]
 
 // Custom CSS for the waveform animation

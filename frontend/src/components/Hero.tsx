@@ -12,7 +12,7 @@ export default function Hero() {
 
   // Initialize audio
   useEffect(() => {
-    flowAudioRef.current = new Audio('/audio/flow.mp3')
+    flowAudioRef.current = new Audio(`${import.meta.env.BASE_URL}audio/flow.mp3`)
     flowAudioRef.current.volume = 0.3
     flowAudioRef.current.loop = true
     return () => {

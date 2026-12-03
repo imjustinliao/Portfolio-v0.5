@@ -36,7 +36,7 @@ const ExpandIcon = () => (
 )
 
 const DeltaIcon = () => (
-  <img src="/UI/delta.svg" alt="Delta" className="w-[clamp(20px,2vw,24px)] h-[clamp(20px,2vw,24px)]" />
+  <img src={`${import.meta.env.BASE_URL}UI/delta.svg`} alt="Delta" className="w-[clamp(20px,2vw,24px)] h-[clamp(20px,2vw,24px)]" />
 )
 
 const ReturnIcon = () => (

@@ -16,8 +16,8 @@ interface SettingsContextType {
   resetThemeColor: () => void
   timer: TimerState
   setTimer: React.Dispatch<React.SetStateAction<TimerState>>
-  activeTab: 'TIME' | 'THEME' | 'EDOM'
-  setActiveTab: (tab: 'TIME' | 'THEME' | 'EDOM') => void
+  activeTab: 'TIME' | 'THEME'
+  setActiveTab: (tab: 'TIME' | 'THEME') => void
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined)
@@ -36,7 +36,7 @@ const DEFAULT_TIMER_DURATION = 15 * 60 // 15 minutes
 export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [themeColor, setThemeColorState] = useState(DEFAULT_THEME_COLOR)
-  const [activeTab, setActiveTab] = useState<'TIME' | 'THEME' | 'EDOM'>('EDOM')
+  const [activeTab, setActiveTab] = useState<'TIME' | 'THEME'>('TIME')
   
   const [timer, setTimer] = useState<TimerState>({
     duration: DEFAULT_TIMER_DURATION,
@@ -49,7 +49,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Initialize Audio
   useEffect(() => {
-    audioRef.current = new Audio('/audio/alarmsound.m4a')
+    audioRef.current = new Audio(`${import.meta.env.BASE_URL}audio/alarmsound.m4a`)
     audioRef.current.loop = true
   }, [])
 
@@ -68,8 +68,8 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.documentElement.style.setProperty('--theme-rgb', '146, 195, 255')
     }
 
-    const savedTab = localStorage.getItem('settings_active_tab') as 'TIME' | 'THEME' | 'EDOM'
-    if (savedTab) {
+    const savedTab = localStorage.getItem('settings_active_tab') as 'TIME' | 'THEME'
+    if (savedTab === 'TIME' || savedTab === 'THEME') {
       setActiveTab(savedTab)
     }
 
@@ -127,7 +127,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }
 
   // Update Active Tab
-  const handleSetActiveTab = (tab: 'TIME' | 'THEME' | 'EDOM') => {
+  const handleSetActiveTab = (tab: 'TIME' | 'THEME') => {
     setActiveTab(tab)
     localStorage.setItem('settings_active_tab', tab)
   }

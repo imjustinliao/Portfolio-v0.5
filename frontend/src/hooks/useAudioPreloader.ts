@@ -3,9 +3,9 @@ import { useEffect } from 'react'
 export function useAudioPreloader() {
   useEffect(() => {
     const audioFiles = [
-      '/audio/matrix.mp3',
-      '/audio/flow.mp3',
-      '/audio/alarmsound.m4a'
+      `${import.meta.env.BASE_URL}audio/matrix.mp3`,
+      `${import.meta.env.BASE_URL}audio/flow.mp3`,
+      `${import.meta.env.BASE_URL}audio/alarmsound.m4a`
     ]
 
     // Preload audio files by creating Audio objects and forcing a load
