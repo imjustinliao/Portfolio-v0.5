@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useSettings } from '../context/SettingsContext'
+import EdomChat from './EdomChat'
 
 export default function SettingsOverlay() {
   const { 
@@ -81,7 +82,7 @@ export default function SettingsOverlay() {
 
   if (!isVisible) return null
 
-  const TABS: ('TIME' | 'THEME')[] = ['TIME', 'THEME']
+  const TABS: ('TIME' | 'THEME' | 'EDOM')[] = ['TIME', 'THEME', 'EDOM']
 
   const handleTabChange = (direction: 'prev' | 'next') => {
     setTabOpacity(0)
@@ -357,6 +358,11 @@ export default function SettingsOverlay() {
           </div>
         )}
 
+        {activeTab === 'EDOM' && (
+          <div className="w-full h-[60vh] min-h-[400px] max-h-[600px] flex flex-col">
+            <EdomChat />
+          </div>
+        )}
       </div>
     </div>,
     document.body

@@ -16,8 +16,8 @@ interface SettingsContextType {
   resetThemeColor: () => void
   timer: TimerState
   setTimer: React.Dispatch<React.SetStateAction<TimerState>>
-  activeTab: 'TIME' | 'THEME'
-  setActiveTab: (tab: 'TIME' | 'THEME') => void
+  activeTab: 'TIME' | 'THEME' | 'EDOM'
+  setActiveTab: (tab: 'TIME' | 'THEME' | 'EDOM') => void
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined)
@@ -36,7 +36,7 @@ const DEFAULT_TIMER_DURATION = 15 * 60 // 15 minutes
 export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [themeColor, setThemeColorState] = useState(DEFAULT_THEME_COLOR)
-  const [activeTab, setActiveTab] = useState<'TIME' | 'THEME'>('TIME')
+  const [activeTab, setActiveTab] = useState<'TIME' | 'THEME' | 'EDOM'>('EDOM')
   
   const [timer, setTimer] = useState<TimerState>({
     duration: DEFAULT_TIMER_DURATION,
@@ -68,8 +68,8 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.documentElement.style.setProperty('--theme-rgb', '146, 195, 255')
     }
 
-    const savedTab = localStorage.getItem('settings_active_tab') as 'TIME' | 'THEME'
-    if (savedTab === 'TIME' || savedTab === 'THEME') {
+    const savedTab = localStorage.getItem('settings_active_tab') as 'TIME' | 'THEME' | 'EDOM'
+    if (savedTab) {
       setActiveTab(savedTab)
     }
 
@@ -127,7 +127,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }
 
   // Update Active Tab
-  const handleSetActiveTab = (tab: 'TIME' | 'THEME') => {
+  const handleSetActiveTab = (tab: 'TIME' | 'THEME' | 'EDOM') => {
     setActiveTab(tab)
     localStorage.setItem('settings_active_tab', tab)
   }
